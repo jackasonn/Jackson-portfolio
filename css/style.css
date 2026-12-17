@@ -349,6 +349,34 @@ main,
   color: var(--background);
 }
 
+.typewriter-heading .typewriter-text::after {
+  content: "";
+  display: inline-block;
+  width: 0.075em;
+  height: 0.82em;
+  margin-left: 0.12em;
+  vertical-align: -0.04em;
+  background: currentColor;
+  opacity: 0;
+}
+
+.typewriter-heading.is-typing .typewriter-text::after {
+  opacity: 1;
+  animation: typewriter-caret 1s steps(2, end) infinite;
+}
+
+@keyframes typewriter-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-heading .typewriter-text::after {
+    display: none;
+    animation: none;
+  }
+}
+
 .big-link {
   display: inline-block;
   margin-top: 40px;
