@@ -16,6 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.title = `${project.title} — Jackson Moore`;
 
+  // Apply this project's palette; projects without a theme use the existing default.
+  document.body.dataset.projectTheme = project.theme || "default";
+
   const overviewParagraphs = (project.longDescription ?? project.description)
     .split(/\n\s*\n/)
     .map((paragraph) => `<p>${paragraph}</p>`)
@@ -62,13 +65,10 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     <article class="project-body">
-      <p class="lead">${project.description}</p>
-
       ${audioPlayer}
 
       <section class="project-section">
-        <p class="eyebrow">OVERVIEW</p>
-        <h2>The project</h2>
+        <h2>Project Overview</h2>
         <div class="project-overview">${overviewParagraphs}</div>
       </section>
 
@@ -83,13 +83,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ${websiteLink}
       ${platformLinks}
 
-      ${project.tags?.length ? `
-        <section class="project-section">
-          <p class="eyebrow">FOCUS</p>
-          <h2>What I explored</h2>
-          <p>${project.tags.join(" · ")}</p>
-        </section>
-      ` : ""}
     </article>
 
     ${gallery ? `<section class="project-gallery">${gallery}</section>` : ""}
