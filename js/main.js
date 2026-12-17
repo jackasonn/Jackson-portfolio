@@ -162,10 +162,51 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!bubble) return;
       event.preventDefault();
       event.stopPropagation();
-      bubble.classList.remove("gallery-bubble-pop");
-      void bubble.offsetWidth;
-      bubble.classList.add("gallery-bubble-pop");
-      window.setTimeout(() => bubble.classList.remove("gallery-bubble-pop"), 700);
+
+      // Ignore repeat clicks while this bubble is popping or respawning.
+      if (
+        bubble.classList.contains("gallery-bubble-popping") ||
+        bubble.classList.contains("gallery-bubble-respawning")
+      ) return;
+
+      bubble.classList.add("gallery-bubble-popping");
+
+      // Once the pop finishes, relocate the bubble while it is invisible,
+      // then slowly bring it back at a new position around the gallery.
+      window.setTimeout(() => {
+        const currentLeft = Number.parseFloat(bubble.style.left) || 50;
+        const currentTop = Number.parseFloat(bubble.style.top) || 50;
+        let nextPosition = randomGalleryEdgePosition();
+
+        // Make sure the new location is meaningfully different from the old one.
+        for (let attempt = 0; attempt < 12; attempt += 1) {
+          const candidate = randomGalleryEdgePosition();
+          const distance = Math.hypot(
+            candidate.left - currentLeft,
+            candidate.top - currentTop
+          );
+
+          if (distance >= 28) {
+            nextPosition = candidate;
+            break;
+          }
+        }
+
+        bubble.style.left = `${nextPosition.left}%`;
+        bubble.style.top = `${nextPosition.top}%`;
+        bubble.style.setProperty(
+          "--bubble-base-rotation",
+          `${randomBetween(-35, 35)}deg`
+        );
+
+        bubble.classList.remove("gallery-bubble-popping");
+        void bubble.offsetWidth;
+        bubble.classList.add("gallery-bubble-respawning");
+
+        window.setTimeout(() => {
+          bubble.classList.remove("gallery-bubble-respawning");
+        }, 1500);
+      }, 900);
     });
   }
 
