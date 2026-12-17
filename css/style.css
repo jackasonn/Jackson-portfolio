@@ -309,7 +309,10 @@ main,
 
 .contact {
   position: relative;
+  display: flex;
+  align-items: center;
   width: 100%;
+  min-height: 100svh;
   margin: 0;
   overflow: hidden;
   background: #4b514e;
@@ -337,8 +340,8 @@ main,
 .contact-content {
   position: relative;
   z-index: 2;
-  padding-top: 140px;
-  padding-bottom: 180px;
+  padding-top: clamp(80px, 10vw, 140px);
+  padding-bottom: clamp(80px, 10vw, 140px);
 }
 
 .contact h2,
