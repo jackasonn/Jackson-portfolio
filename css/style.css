@@ -661,9 +661,65 @@ main,
   filter: brightness(1.04);
 }
 
-.gallery-bubble.gallery-bubble-pop {
-  --bubble-hover-scale: 1.12;
-  transition-duration: 180ms;
+.gallery-bubble.gallery-bubble-popping,
+.gallery-bubble.gallery-bubble-respawning {
+  pointer-events: none;
+}
+
+.gallery-bubble.gallery-bubble-popping {
+  animation: gallery-bubble-pop 420ms ease-out forwards;
+}
+
+.gallery-bubble.gallery-bubble-respawning {
+  animation: gallery-bubble-respawn 1500ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes gallery-bubble-pop {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, var(--scroll-y, 0px), 0)
+      rotate(calc(var(--bubble-base-rotation, 0deg) + var(--scroll-rotation, 0deg)))
+      scale(var(--bubble-hover-scale, 1));
+  }
+  35% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, var(--scroll-y, 0px), 0)
+      rotate(calc(var(--bubble-base-rotation, 0deg) + var(--scroll-rotation, 0deg)))
+      scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translate3d(0, var(--scroll-y, 0px), 0)
+      rotate(calc(var(--bubble-base-rotation, 0deg) + var(--scroll-rotation, 0deg)))
+      scale(.08);
+  }
+}
+
+@keyframes gallery-bubble-respawn {
+  0% {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translate3d(0, calc(var(--scroll-y, 0px) + 18px), 0)
+      rotate(calc(var(--bubble-base-rotation, 0deg) + var(--scroll-rotation, 0deg)))
+      scale(.08);
+  }
+  45% {
+    opacity: .55;
+    filter: blur(2px);
+    transform: translate3d(0, calc(var(--scroll-y, 0px) + 5px), 0)
+      rotate(calc(var(--bubble-base-rotation, 0deg) + var(--scroll-rotation, 0deg)))
+      scale(.78);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, var(--scroll-y, 0px), 0)
+      rotate(calc(var(--bubble-base-rotation, 0deg) + var(--scroll-rotation, 0deg)))
+      scale(1);
+  }
 }
 
 @keyframes float-up {
@@ -821,6 +877,16 @@ main,
   .floating-project {
     animation: none;
     transition: none;
+  }
+
+  .gallery-bubble.gallery-bubble-popping,
+  .gallery-bubble.gallery-bubble-respawning {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0, var(--scroll-y, 0px), 0)
+      rotate(calc(var(--bubble-base-rotation, 0deg) + var(--scroll-rotation, 0deg)))
+      scale(1);
   }
 }
 
