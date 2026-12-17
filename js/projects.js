@@ -4,6 +4,7 @@
 const projects = [
   {
     id: "decay-repair",
+    theme: "decay-repair",
     title: "repair / decay",
     category: "interactive music experience",
     year: "2026",
@@ -27,6 +28,7 @@ Upkeep is central to the project. Rather than treating maintenance as something 
   },
   {
     id: "interactive-song-archive",
+    theme: "song-archive",
     title: "interactive song archive",
     category: "interactive music archive",
     year: "2026",
@@ -39,6 +41,7 @@ Upkeep is central to the project. Rather than treating maintenance as something 
   },
   {
     id: "come-what-may-tomorrow",
+    theme: "come-what-may",
     title: "come what may tomorrow",
     category: "song · songwriting & production",
     year: "2026",
@@ -58,6 +61,7 @@ Upkeep is central to the project. Rather than treating maintenance as something 
   },
   {
     id: "smash-camp",
+    theme: "smash-camp",
     title: "smash camp",
     category: "visual communication",
     year: "2026",
@@ -81,6 +85,7 @@ Upkeep is central to the project. Rather than treating maintenance as something 
   },
   {
     id: "lost-at-sea",
+    theme: "lost-at-sea",
     title: "lost at sea",
     category: "album artwork",
     year: "2025",
