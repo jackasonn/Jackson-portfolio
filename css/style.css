@@ -899,3 +899,57 @@ main,
 .home-page .big-link {
   border: none !important;
 }
+
+
+/* ===== PROJECT-SPECIFIC COLOUR THEMES ===== */
+/* The existing :root palette remains the fallback for unthemed pages. */
+
+body[data-project-theme="decay-repair"] {
+  --background: #292524;
+  --surface: #37312f;
+  --text: #e8e0d7;
+  --muted: #b3a99f;
+  --accent: #3677c8;
+  --accent-dark: #23538b;
+  --line: rgba(232, 224, 215, .18);
+}
+
+body[data-project-theme="song-archive"] {
+  --background: #3b2d40;
+  --surface: #4b3a51;
+  --text: #f2e0a5;
+  --muted: #9bd6ce;
+  --accent: #f2df9d;
+  --accent-dark: #e28c83;
+  --line: rgba(155, 214, 206, .22);
+}
+
+body[data-project-theme="come-what-may"] {
+  --background: #e9e8e0;
+  --surface: #d8e3dc;
+  --text: #51495f;
+  --muted: #81778c;
+  --accent: #625777;
+  --accent-dark: #49415e;
+  --line: rgba(81, 73, 95, .18);
+}
+
+body[data-project-theme="smash-camp"] {
+  --background: #202d25;
+  --surface: #303e32;
+  --text: #f1efde;
+  --muted: #b4c0a2;
+  --accent: #e5e6cf;
+  --accent-dark: #c0c9a8;
+  --line: rgba(230, 232, 211, .2);
+}
+
+body[data-project-theme="lost-at-sea"] {
+  --background: #c6e8df;
+  --surface: #d9f0e8;
+  --text: #123e52;
+  --muted: #317d84;
+  --accent: #104e6a;
+  --accent-dark: #073e57;
+  --line: rgba(16, 78, 106, .2);
+}
