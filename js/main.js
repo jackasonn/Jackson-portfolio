@@ -1,4 +1,51 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Type the contact heading when the section scrolls into view.
+  const typewriterHeading = document.querySelector(".typewriter-heading");
+
+  if (typewriterHeading) {
+    const typewriterText = typewriterHeading.querySelector(".typewriter-text");
+    const fullText = typewriterText?.textContent.trim() || "Have a project in mind?";
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (typewriterText && !prefersReducedMotion) {
+      typewriterText.textContent = "";
+
+      let typingStarted = false;
+      let characterIndex = 0;
+
+      const typeNextCharacter = () => {
+        characterIndex += 1;
+        typewriterText.textContent = fullText.slice(0, characterIndex);
+
+        if (characterIndex < fullText.length) {
+          window.setTimeout(typeNextCharacter, 65);
+        } else {
+          typewriterHeading.classList.add("is-typed");
+        }
+      };
+
+      const startTyping = () => {
+        if (typingStarted) return;
+        typingStarted = true;
+        typewriterHeading.classList.add("is-typing");
+        window.setTimeout(typeNextCharacter, 250);
+      };
+
+      if ("IntersectionObserver" in window) {
+        const typewriterObserver = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            startTyping();
+            typewriterObserver.disconnect();
+          }
+        }, { threshold: 0.2 });
+
+        typewriterObserver.observe(typewriterHeading);
+      } else {
+        startTyping();
+      }
+    }
+  }
+
   const bubbleSources = [
     "assets/images/bubble-01.png",
     "assets/images/bubble-02.png",
